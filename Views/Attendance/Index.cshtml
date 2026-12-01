@@ -1,0 +1,35 @@
+﻿@model IEnumerable<ChoirManagementSystem.Models.AttendanceRecord>
+@{
+    ViewData["Title"] = "Attendance & Discipline";
+    var memberMap = ViewBag.MemberMap as Dictionary<int, string> ?? new();
+    var scheduleMap = ViewBag.ScheduleMap as Dictionary<int, string> ?? new();
+}
+
+<h1>Attendance & Discipline Records</h1>
+<p><a asp-action="Create" class="btn btn-warning">Record Attendance</a></p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Member</th>
+            <th>Schedule</th>
+            <th>Status</th>
+            <th>Discipline Note</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(memberMap.TryGetValue(item.MemberId, out var mName) ? mName : $"Member #{item.MemberId}")</td>
+                <td>@(scheduleMap.TryGetValue(item.ScheduleId, out var sName) ? sName : $"Schedule #{item.ScheduleId}")</td>
+                <td>@item.Status</td>
+                <td>@item.DisciplineNote</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
