@@ -1,0 +1,28 @@
+﻿@model IEnumerable<ChoirManagementSystem.Models.Schedule>
+@{ ViewData["Title"] = "Practice Schedules"; }
+
+<h1>Practice Schedules</h1>
+<p><a asp-action="Create" class="btn btn-success">Add Schedule</a></p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Practice Date</th>
+            <th>Location</th>
+            <th>Material</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.PracticeDate.ToString("dd MMM yyyy HH:mm")</td>
+            <td>@item.Location</td>
+            <td>@item.Material</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>    

@@ -1,0 +1,12 @@
+﻿@model ChoirManagementSystem.Models.Schedule
+@{
+    ViewData["Title"] = "Delete Schedules";
+}
+
+<h1>Delete Schedule</h1>
+<p>Hapus jadwal latihan <strong>@Model.Material</strong> pada @Model.PracticeDate.ToString("dd MMM yyyy HH:mm")?</p>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

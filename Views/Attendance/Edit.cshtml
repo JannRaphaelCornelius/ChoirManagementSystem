@@ -1,0 +1,37 @@
+﻿@model ChoirManagementSystem.Models.AttendanceRecord
+@{
+    ViewData["Title"] = "Edit Attendance";
+}
+
+<h1>Edit Attendance</h1>
+<hr />
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-2">
+                <label class="form-label">Member</label>
+                <select asp-for="MemberId" asp-items="ViewBag.Members" class="form-control"></select>
+            </div>
+            <div class="mb-2">
+                <label class="form-label">Schedule</label>
+                <select asp-for="ScheduleId" asp-items="ViewBag.Schedules" class="form-control"></select>
+            </div>
+            <div class="mb-2">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" class="form-control">
+                    <option value="Hadir">Hadir</option>
+                    <option value="Terlambat">Terlambat</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Alpa">Alpa</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DisciplineNote" class="form-label"></label>
+                <input asp-for="DisciplineNote" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-primary">Update</button>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </form>
+    </div>
+</div>
